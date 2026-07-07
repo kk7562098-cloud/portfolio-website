@@ -1,1 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio Website of Kiran Kanwar">
+    <title>Kiran Kanwar | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<header>
+    <h1>Kiran Kanwar</h1>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section>
+        <h2>Welcome</h2>
+        <p>Hello! I am <strong>Kiran Kanwar</strong>, a B.Tech Computer Science student. This is my personal portfolio website created for my Web Development Internship.</p>
+    </section>
+
+    <section>
+        <h2>My Skills</h2>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Python (Learning)</li>
+            <li>Basic C Programming</li>
+        </ul>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 Kiran Kanwar | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
