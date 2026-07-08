@@ -1,78 +1,31 @@
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+async function getWeather() {
+    const city = document.getElementById("city").value;
+    const result = document.getElementById("result");
 
-const taskInput = document.getElementById("taskInput");
-const taskList = document.getElementById("taskList");
+    if (city === "") {
+        result.innerHTML = "<p>Please enter a city name.</p>";
+        return;
+    }
 
-function saveTasks() {
-  localStorage.setItem("tasks", JSON.stringify(tasks));
+    try {
+        const response = await fetch(
+            `https://wttr.in/${city}?format=j1`
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch weather");
+        }
+
+        const data = await response.json();
+
+        result.innerHTML = `
+            <h2>${city}</h2>
+            <p><b>Temperature:</b> ${data.current_condition[0].temp_C} °C</p>
+            <p><b>Humidity:</b> ${data.current_condition[0].humidity}%</p>
+            <p><b>Wind Speed:</b> ${data.current_condition[0].windspeedKmph} km/h</p>
+            <p><b>Weather:</b> ${data.current_condition[0].weatherDesc[0].value}</p>
+        `;
+    } catch (error) {
+        result.innerHTML = "<p>Error fetching weather data.</p>";
+    }
 }
-
-function renderTasks(filter = "all") {
-  taskList.innerHTML = "";
-
-  tasks.forEach((task, index) => {
-    if (
-      filter === "active" && task.completed ||
-      filter === "completed" && !task.completed
-    ) return;
-
-    const li = document.createElement("li");
-
-    li.innerHTML = `
-      <input type="checkbox" ${task.completed ? "checked" : ""}
-      onchange="toggleTask(${index})">
-
-      <span style="${task.completed ? "text-decoration:line-through;" : ""}">
-      ${task.text}
-      </span>
-
-      <button onclick="editTask(${index})">Edit</button>
-      <button onclick="deleteTask(${index})">Delete</button>
-    `;
-
-    taskList.appendChild(li);
-  });
-}
-
-function addTask() {
-  if (taskInput.value.trim() === "") return;
-
-  tasks.push({
-    text: taskInput.value,
-    completed: false
-  });
-
-  taskInput.value = "";
-  saveTasks();
-  renderTasks();
-}
-
-function deleteTask(index) {
-  tasks.splice(index, 1);
-  saveTasks();
-  renderTasks();
-}
-
-function editTask(index) {
-  const newTask = prompt("Edit Task", tasks[index].text);
-
-  if (newTask !== null) {
-    tasks[index].text = newTask;
-    saveTasks();
-    renderTasks();
-  }
-}
-
-function toggleTask(index) {
-  tasks[index].completed = !tasks[index].completed;
-  saveTasks();
-  renderTasks();
-}
-
-function filterTasks(type) {
-  renderTasks(type);
-}
-
-document.getElementById("addBtn").addEventListener("click", addTask);
-
-renderTasks();
