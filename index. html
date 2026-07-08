@@ -1,18 +1,19 @@
-<header>
-  <h1>To-Do List App</h1>
-</header>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<main>
-  <input type="text" id="taskInput" placeholder="Enter Task">
-  <button id="addBtn">Add Task</button>
+<h1>Weather Dashboard</h1>
 
-  <div>
-    <button onclick="filterTasks('all')">All</button>
-    <button onclick="filterTasks('active')">Active</button>
-    <button onclick="filterTasks('completed')">Completed</button>
-  </div>
+<input type="text" id="city" placeholder="Enter City Name">
+<button onclick="getWeather()">Search</button>
 
-  <ul id="taskList"></ul>
-</main>
+<div id="result"></div>
 
 <script src="script.js"></script>
+
+</body>
+</html>
