@@ -1,58 +1,46 @@
 body{
     font-family:Arial,sans-serif;
-    background:#f4f4f4;
     margin:0;
-    padding:20px;
-    text-align:center;
+    background:#f4f4f4;
 }
 
-h1{
-    color:#0077cc;
-}
-
-input{
-    padding:10px;
-    width:250px;
-    border:1px solid #ccc;
-    border-radius:5px;
-}
-
-button{
-    padding:10px 15px;
+header{
     background:#0077cc;
     color:white;
-    border:none;
-    border-radius:5px;
-    cursor:pointer;
-    margin-left:10px;
+    text-align:center;
+    padding:20px;
 }
 
-button:hover{
-    background:#005fa3;
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 10px;
+    font-weight:bold;
 }
 
-#result{
-    margin-top:20px;
+section{
+    max-width:800px;
+    margin:20px auto;
     background:white;
     padding:20px;
     border-radius:10px;
-    box-shadow:0 2px 8px rgba(0,0,0,0.2);
-    display:inline-block;
-    min-width:300px;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);
+}
+
+.card{
+    background:#e9f4ff;
+    padding:15px;
+    border-radius:8px;
+    margin-top:10px;
 }
 
 @media(max-width:600px){
-    input{
-        width:90%;
-        margin-bottom:10px;
+    nav a{
+        display:block;
+        margin:10px 0;
     }
 
-    button{
-        width:95%;
-        margin-left:0;
-    }
-
-    #result{
-        width:90%;
+    section{
+        margin:10px;
     }
 }
